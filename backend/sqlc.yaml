@@ -1,0 +1,15 @@
+version: "2"
+sql:
+  - engine: postgresql
+    schema: internal/database/schema
+    queries: sql
+    gen:
+      go:
+        package: sqlc
+        out: internal/database/sqlc
+        sql_package: pgx/v5
+        emit_empty_slices: true
+        emit_pointers_for_null_types: true   # narg → *string (nil = không đổi)
+        overrides:
+          - db_type: timestamptz
+            go_type: time.Time
